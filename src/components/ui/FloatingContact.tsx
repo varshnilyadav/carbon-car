@@ -2,10 +2,16 @@
 
 import React from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { siteConfig } from "@/data/siteConfig";
 import styles from "./FloatingContact.module.css";
 
 export default function FloatingContact() {
+  const pathname = usePathname();
+
+  if (pathname === "/login") {
+    return null;
+  }
   const handleBookNow = (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (typeof window !== "undefined") {
       const target = document.getElementById("consultation") || document.getElementById("booking");

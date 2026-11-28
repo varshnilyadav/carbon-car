@@ -165,7 +165,16 @@ export default function Footer() {
         </div>
 
         <div className={styles.bottom}>
-          <p>© {new Date().getFullYear()} CARBON - The Detailing Studio. All Rights Reserved.</p>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%', flexWrap: 'wrap', gap: '8px' }}>
+            <p>© {new Date().getFullYear()} CARBON - The Detailing Studio. All Rights Reserved.</p>
+            <a
+              href="/logout"
+              className={styles.logoutLink}
+              title="Lock website and destroy session"
+            >
+              <span>🔒</span> Log Out
+            </a>
+          </div>
           <div className={styles.carbonTexture}></div>
         </div>
       </div>

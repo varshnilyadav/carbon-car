@@ -338,3 +338,20 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.logoutLink {
+  color: #666;
+  font-size: 11px;
+  text-decoration: none;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: color 0.2s ease;
+}
+
+.logoutLink:hover {
+  color: #d4af37;
+}
+

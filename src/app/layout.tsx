@@ -1,12 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Orbitron } from "next/font/google";
-import { cookies } from "next/headers";
 import "./globals.css";
 import FloatingContact from "@/components/ui/FloatingContact";
 import Preloader from "@/components/ui/Preloader";
 import SmoothScroll from "@/components/motion/SmoothScroll";
 import CarbonTextureTracker from "@/components/motion/CarbonTextureTracker";
-import WebsiteLockGate from "@/components/ui/WebsiteLockGate";
 import { siteConfig } from "@/data/siteConfig";
 
 const inter = Inter({ 
@@ -31,6 +29,16 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: siteConfig.title,
   description: siteConfig.description,
+  robots: {
+    index: false,
+    follow: false,
+    nocache: true,
+    googleBot: {
+      index: false,
+      follow: false,
+      noimageindex: true,
+    },
+  },
   alternates: {
     canonical: siteConfig.url,
   },
@@ -133,14 +141,11 @@ const jsonLd = {
   ],
 };
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const cookieStore = await cookies();
-  const isAuth = cookieStore.get("carbon_dev_auth")?.value === "authenticated";
-
   return (
     <html lang="en">
       <head>
@@ -150,16 +155,12 @@ export default async function RootLayout({
         />
       </head>
       <body className={`${inter.variable} ${orbitron.variable}`}>
-        {!isAuth ? (
-          <WebsiteLockGate />
-        ) : (
-          <SmoothScroll>
-            <CarbonTextureTracker />
-            <Preloader />
-            {children}
-            <FloatingContact />
-          </SmoothScroll>
-        )}
+        <SmoothScroll>
+          <CarbonTextureTracker />
+          <Preloader />
+          {children}
+          <FloatingContact />
+        </SmoothScroll>
       </body>
     </html>
   );
